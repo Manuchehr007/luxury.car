@@ -1,0 +1,12 @@
+# Используем Node.js
+FROM node:18
+
+WORKDIR /app
+
+COPY package.json ./
+RUN npm install
+
+COPY . .
+
+# Запускаем React через Webpack Dev Server
+CMD ["npm", "start"]
